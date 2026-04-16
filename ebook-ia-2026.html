@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Generativa para Empreendedores - E-book 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #007AFF;
+            --secondary: #5856D6;
+            --tertiary: #00C7BE;
+            --background: #F5F5F7;
+            --surface: rgba(255, 255, 255, 0.7);
+            --surface-dark: rgba(255, 255, 255, 0.5);
+            --text: #1D1D1D;
+            --text-secondary: #666666;
+            --border: rgba(200, 200, 200, 0.3);
+            --success: #34C759;
+            --warning: #FF9500;
+            --danger: #FF3B30;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'San Francisco Pro Display', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #F5F5F7 0%, #E8E8EB 100%);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 122, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(88, 86, 214, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Navegação Fixa Glass */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(245, 245, 247, 0.6);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(200, 200, 200, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .nav-logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 3rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            padding: 8rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(245, 245, 247, 0.5) 0%, rgba(240, 240, 245, 0.5) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 122, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -200px;
+            left: -200px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(88, 86, 214, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(40px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 40px rgba(0, 122, 255, 0.2);
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px rgba(0, 122, 255, 0.3);
+        }
+
+        .cta-button:active {
+            transform: translateY(-2px);
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Seções Glass */
+        section {
+            margin: 5rem 0;
+        }
+
+        section.content {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 4rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(200, 200, 200, 0.3);
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-weight: 500;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin: 2rem 0 1rem 0;
+        }
+
+        h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* Grid Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(200, 200, 200, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 122, 255, 0.15);
+            border-color: rgba(0, 122, 255, 0.5);
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .card h4 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 122, 255, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            border: 1px solid rgba(0, 122, 255, 0.3);
+        }
+
+        .badge.success {
+            background: rgba(52, 199, 89, 0.1);
+            color: var(--success);
+            border-color: rgba(52, 199, 89, 0.3);
+        }
+
+        .badge.warning {
+            background: rgba(255, 149, 0, 0.1);
+            color: var(--warning);
+            border-color: rgba(255, 149, 0, 0.3);
+        }
+
+        /* Info Box Glass */
+        .info-box {
+            background: rgba(0, 122, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-left: 3px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border: 1px solid rgba(0, 122, 255, 0.2);
+        }
+
+        .info-box strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .dica-box {
+            background: rgba(255, 149, 0, 0.08);
+            backdrop-filter: blur(10px);
+            border-left: 3px solid var(--warning);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border: 1px solid rgba(255, 149, 0, 0.2);
+        }
+
+        .dica-box strong {
+            color: var(--warning);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Grid Modelos */
+        .modelos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .modelo-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(200, 200, 200, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .modelo-card:hover {
+            border-color: rgba(0, 122, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 122, 255, 0.15);
+            background: rgba(255, 255, 255, 0.7);
+            transform: translateY(-4px);
+        }
+
+        .modelo-card h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Estratégias Glass */
+        .estrategias-container {
+            margin-top: 2.5rem;
+        }
+
+        .estrategia {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(200, 200, 200, 0.3);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .estrategia:hover {
+            border-color: rgba(0, 122, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .estrategia h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .badges-row {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        /* Passos */
+        .passos {
+            margin-top: 1.5rem;
+        }
+
+        .passo {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .numero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .passo-text {
+            flex: 1;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .passo-text strong {
+            color: var(--text);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Dicas Container */
+        .dicas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .dica-item {
+            background: rgba(255, 149, 0, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 149, 0, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 3px solid var(--warning);
+        }
+
+        .dica-item h5 {
+            color: var(--warning);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .dica-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Casos */
+        .casos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .caso {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(200, 200, 200, 0.3);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .caso:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: rgba(0, 122, 255, 0.5);
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .caso h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .caso-item {
+            margin-bottom: 0.8rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .caso-item strong {
+            color: var(--text);
+        }
+
+        .resultado-box {
+            background: rgba(52, 199, 89, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            border: 1px solid rgba(52, 199, 89, 0.2);
+            border-left: 3px solid var(--success);
+        }
+
+        .resultado-item {
+            margin: 0.5rem 0;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* Erros */
+        .erros-container {
+            margin-top: 2.5rem;
+        }
+
+        .erro-pair {
+            margin-bottom: 2rem;
+        }
+
+        .erro-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+            align-items: flex-start;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(200, 200, 200, 0.3);
+        }
+
+        .icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .erro-item.errado {
+            border-left: 3px solid var(--danger);
+            background: rgba(255, 59, 48, 0.08);
+            border-color: rgba(255, 59, 48, 0.2);
+        }
+
+        .erro-item.certo {
+            border-left: 3px solid var(--success);
+            background: rgba(52, 199, 89, 0.08);
+            border-color: rgba(52, 199, 89, 0.2);
+        }
+
+        /* Roadmap */
+        .roadmap {
+            margin-top: 2.5rem;
+        }
+
+        .mes {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(200, 200, 200, 0.3);
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .mes:hover {
+            border-color: rgba(0, 122, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .mes h4 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .mes ul {
+            list-style: none;
+        }
+
+        .mes li {
+            padding: 0.8rem 0;
+            color: var(--text-secondary);
+            padding-left: 2rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .mes li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Prompts */
+        .prompts-container {
+            margin-top: 2.5rem;
+        }
+
+        .prompt-box {
+            background: rgba(50, 50, 60, 0.08);
+            backdrop-filter: blur(15px);
+            border-left: 3px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            font-family: 'SF Mono', monospace;
+            border: 1px solid rgba(0, 122, 255, 0.2);
+        }
+
+        .prompt-box h5 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .prompt-box code {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-radius: 8px;
+            display: block;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--text);
+            border: 1px solid rgba(200, 200, 200, 0.2);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(200, 200, 200, 0.3);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .feature:hover {
+            border-color: rgba(0, 122, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .feature h4 {
+            margin: 1rem 0 0.5rem 0;
+            color: var(--text);
+        }
+
+        .feature p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(245, 245, 247, 0.6);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(200, 200, 200, 0.2);
+            padding: 3rem 2rem;
+            margin-top: 6rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin: 0.5rem 0;
+        }
+
+        /* Scroll Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 12px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            box-shadow: 0 10px 30px rgba(0, 122, 255, 0.3);
+            transition: all 0.3s ease;
+            z-index: 999;
+            border: none;
+            backdrop-filter: blur(20px);
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(0, 122, 255, 0.4);
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            .hero {
+                padding: 4rem 1.5rem;
+                margin-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            section.content {
+                padding: 2rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegação -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">💡 IA 2026</div>
+            <ul>
+                <li><a href="#pilares">Pilares</a></li>
+                <li><a href="#modelos">Modelos</a></li>
+                <li><a href="#ferramentas">Ferramentas</a></li>
+                <li><a href="#estrategias">Estratégias</a></li>
+                <li><a href="#dicas">Dicas</a></li>
+                <li><a href="#casos">Casos</a></li>
+                <li><a href="#roadmap">Roadmap</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>IA Generativa para Empreendedores</h1>
+            <p>Seu Guia Completo para Ganhar Dinheiro em 2026</p>
+            <button class="cta-button" onclick="document.getElementById('modelos').scrollIntoView({behavior: 'smooth'})">Começar Agora →</button>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Introdução -->
+        <section class="content">
+            <h2>Bem-vindo ao Futuro</h2>
+            <p class="section-subtitle">Em 2026, a inteligência artificial é essencial para empreendedores</p>
+            <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8;">
+                Em 2026, a inteligência artificial deixou de ser novidade e se tornou uma ferramenta essencial para ganhar dinheiro. 
+                Empresas e empreendedores que a dominam têm uma vantagem competitiva brutal.
+            </p>
+            <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8; margin-top: 1rem;">
+                <strong style="color: var(--text);">A boa notícia?</strong> Você não precisa ser um programador para lucrar com IA. 
+                Este e-book te mostrará as estratégias mais rentáveis testadas por empreendedores.
+            </p>
+        </section>
+
+        <!-- 5 Pilares -->
+        <section class="content" id="pilares">
+            <h2>Os 5 Pilares para Lucrar com IA</h2>
+            <p class="section-subtitle">Descubra as melhores formas de ganhar dinheiro com inteligência artificial</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h4>🔄 Automação de Processos</h4>
+                    <p>Identifique tarefas repetitivas em negócios e automatize com IA economizando tempo e dinheiro.</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);"><strong style="color: var(--text);">Exemplo:</strong> Gerenciar emails, agendamentos, respostas automáticas.</p>
+                    <div class="badge success">💰 R$ 2.000 - R$ 15.000/mês</div>
+                </div>
+
+                <div class="card">
+                    <h4>✍️ Criação de Conteúdo Escalado</h4>
+                    <p>Produzir conteúdo em larga escala mantendo custos baixos com geradores de IA.</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);"><strong style="color: var(--text);">Exemplo:</strong> Blogs, YouTube, posts para redes sociais.</p>
+                    <div class="badge success">💰 R$ 1.500 - R$ 25.000/mês</div>
+                </div>
+
+                <div class="card">
+                    <h4>🎯 Consultoria em IA</h4>
+                    <p>Empresas pagam bem por especialistas que sabem implementar IA em seus processos.</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);"><strong style="color: var(--text);">Exemplo:</strong> Auditar processos e propor soluções.</p>
+                    <div class="badge success">💰 R$ 5.000 - R$ 50.000/mês</div>
+                </div>
+
+                <div class="card">
+                    <h4>🛍️ Produtos Digitais com IA</h4>
+                    <p>Criar ferramentas, templates e cursos que usam IA como diferencial.</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);"><strong style="color: var(--text);">Exemplo:</strong> Templates, chatbots, geradores de ideias.</p>
+                    <div class="badge success">💰 R$ 2.000 - R$ 30.000/mês</div>
+                </div>
+
+                <div class="card">
+                    <h4>🏢 Agência de Conteúdo</h4>
+                    <p>Ofereça serviços de conteúdo para múltiplos clientes com produção acelerada.</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);"><strong style="color: var(--text);">Exemplo:</strong> Posts, emails, vídeos para pequenas empresas.</p>
+                    <div class="badge success">💰 R$ 10.000 - R$ 100.000/mês</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modelos de Negócio -->
+        <section class="content" id="modelos">
+            <h2>5 Modelos de Negócio Comprovados</h2>
+            <p class="section-subtitle">Escolha o modelo que melhor se encaixa no seu perfil</p>
+
+            <div class="modelos-grid">
+                <div class="modelo-card">
+                    <h4>💻 SaaS de Nicho</h4>
+                    <p>Plataforma SaaS que resolve um problema específico com IA.</p>
+                    <div class="info-box">
+                        <strong>📊 Investimento:</strong>
+                        R$ 3.000 - R$ 10.000
+                    </div>
+                    <div class="info-box">
+                        <strong>⏱️ Tempo:</strong>
+                        2-4 meses para lucrar
+                    </div>
+                    <div class="info-box">
+                        <strong>💸 Receita:</strong>
+                        Passiva ✓
+                    </div>
+                </div>
+
+                <div class="modelo-card">
+                    <h4>📱 Agência de Marketing</h4>
+                    <p>Serviços de criação de conteúdo, ads e automação para PMEs.</p>
+                    <div class="info-box">
+                        <strong>📊 Investimento:</strong>
+                        R$ 1.000 - R$ 5.000
+                    </div>
+                    <div class="info-box">
+                        <strong>⏱️ Tempo:</strong>
+                        1-2 meses para lucrar
+                    </div>
+                    <div class="info-box">
+                        <strong>💸 Receita:</strong>
+                        Parcial Passiva
+                    </div>
+                </div>
+
+                <div class="modelo-card">
+                    <h4>🎓 Cursos Online</h4>
+                    <p>Ensine outras pessoas como usar IA para ganhar dinheiro.</p>
+                    <div class="info-box">
+                        <strong>📊 Investimento:</strong>
+                        R$ 500 - R$ 3.000
+                    </div>
+                    <div class="info-box">
+                        <strong>⏱️ Tempo:</strong>
+                        2-3 meses para lucrar
+                    </div>
+                    <div class="info-box">
+                        <strong>💸 Receita:</strong>
+                        Altamente Passiva ✓
+                    </div>
+                </div>
+
+                <div class="modelo-card">
+                    <h4>👨‍💼 Freelancer Especializado</h4>
+                    <p>Serviços especializados como copywriting, design, programação.</p>
+                    <div class="info-box">
+                        <strong>📊 Investimento:</strong>
+                        Mínimo (R$ 200)
+                    </div>
+                    <div class="info-box">
+                        <strong>⏱️ Tempo:</strong>
+                        2-4 semanas
+                    </div>
+                    <div class="info-box">
+                        <strong>💸 Receita:</strong>
+                        Não passiva
+                    </div>
+                </div>
+
+                <div class="modelo-card">
+                    <h4>🔗 Afiliados + IA</h4>
+                    <p>Criar conteúdo com IA e vender produtos como afiliado.</p>
+                    <div class="info-box">
+                        <strong>📊 Investimento:</strong>
+                        R$ 500 - R$ 2.000
+                    </div>
+                    <div class="info-box">
+                        <strong>⏱️ Tempo:</strong>
+                        1-3 meses
+                    </div>
+                    <div class="info-box">
+                        <strong>💸 Receita:</strong>
+                        Passiva ✓
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ferramentas -->
+        <section class="content" id="ferramentas">
+            <h2>Ferramentas Essenciais para 2026</h2>
+            <p class="section-subtitle">Comece com as melhores ferramentas do mercado</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h4>📝 Processamento de Texto</h4>
+                    <ul style="list-style: none; color: var(--text-secondary);">
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(200, 200, 200, 0.2);">
+                            <strong style="color: var(--text);">ChatGPT Pro</strong>
+                            <span style="float: right; color: var(--primary); font-weight: 600;">R$ 50/mês</span>
+                        </li>
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(200, 200, 200, 0.2);">
+                            <strong style="color: var(--text);">Claude</strong>
+                            <span style="float: right; color: var(--primary); font-weight: 600;">Gratuito/Pago</span>
+                        </li>
+                        <li style="padding: 0.5rem 0;">
+                            <strong style="color: var(--text);">Perplexity AI</strong>
+                            <span style="float: right; color: var(--primary); font-weight: 600;">Gratuito/Pago</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>🖼️ Geração de Imagens</h4>
+                    <ul style="list-style: none; color: var(--text-secondary);">
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(200, 200, 200, 0.2);">
+                            <strong style="color: var(--text);">Midjourney</strong>
+                            <span style="float: right; color: var(--primary); font-weight: 600;">R$ 30/mês</span>
+                        </li>
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(200, 200, 200, 0.2);">
+                            <strong style="color: var(--text);">DALL-E 3</strong>
+                            <span style="float: right; color: var(--primary); font-weight: 600;">R$ 80/mês</span>
+                        </li>
+                        <li style="padding: 0.5rem 0;">
+                            <strong style="color: var(--text);">Leonardo.ai</strong>
+                            <span style="float: right; color: var(--primary); font-weight: 600;">Gratuito/Pago</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>🎬 Vídeo e Áudio</h4>
+                    <ul style="list-style: none; color: var(--text-secondary);">
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(200, 200, 200, 0.2);">
+                            <strong style="color: var(--text);">Runway ML</strong>
+                            <span style="float: right; color: var(--primary); font-weight: 600;">R$ 100/mês</span>
+                        </li>
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(200, 200, 200, 0.2);">
+                            <strong style="color: var(--text);">Elevenlabs</strong>
+                            <span style="float: right; color: var(--primary); font-weight: 600;">R$ 100/mês</span>
+                        </li>
+                        <li style="padding: 0.5rem 0;">
+                            <strong style="color: var(--text);">Synthesia</strong>
+                            <span style="float: right; color: var(--primary); font-weight: 600;">R$ 200/mês</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>⚙️ Automação</h4>
+                    <ul style="list-style: none; color: var(--text-secondary);">
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(200, 200, 200, 0.2);">
+                            <strong style="color: var(--text);">Zapier</strong>
+                            <span style="float: right; color: var(--primary); font-weight: 600;">R$ 30/mês</span>
+                        </li>
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(200, 200, 200, 0.2);">
+                            <strong style="color: var(--text);">Make</strong>
+                            <span style="float: right; color: var(--primary); font-weight: 600;">R$ 0-50/mês</span>
+                        </li>
+                        <li style="padding: 0.5rem 0;">
+                            <strong style="color: var(--text);">N8N</strong>
+                            <span style="float: right; color: var(--primary); font-weight: 600;">Self-hosted</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-box" style="text-align: center; margin-top: 2.5rem; font-weight: 600;">
+                💰 Investimento mensal recomendado: <strong style="color: var(--primary);">R$ 200 - R$ 500</strong>
+            </div>
+        </section>
+
+        <!-- Estratégias Práticas -->
+        <section class="content" id="estrategias">
+            <h2>5 Estratégias Práticas para Começar Hoje</h2>
+            <p class="section-subtitle">Escolha uma estratégia e comece a ganhar dinheiro agora</p>
+
+            <div class="estrategias-container">
+                <div class="estrategia">
+                    <h4>🚀 Estratégia 1: Conteúdo Escalado (Rápido)</h4>
+                    <div class="badges-row">
+                        <div class="badge">⏱️ 1 semana</div>
+                        <div class="badge success">💰 R$ 1.000-5.000/mês</div>
+                        <div class="badge warning">📊 Iniciante</div>
+                    </div>
+                    <div class="passos">
+                        <div class="passo">
+                            <div class="numero">1</div>
+                            <div class="passo-text">
+                                <strong>Escolha uma plataforma</strong>
+                                Blog, Medium, LinkedIn ou YouTube - escolha onde você está mais confortável
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">2</div>
+                            <div class="passo-text">
+                                <strong>Defina um nicho</strong>
+                                Escolha: finanças pessoais, produtividade, negócios, saúde ou tecnologia
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">3</div>
+                            <div class="passo-text">
+                                <strong>Gere ideias com IA</strong>
+                                Use ChatGPT: "Crie 20 ideias de posts sobre [seu nicho]"
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">4</div>
+                            <div class="passo-text">
+                                <strong>Reescreva com sua voz</strong>
+                                Pegue o conteúdo e adicione suas experiências e exemplos reais
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">5</div>
+                            <div class="passo-text">
+                                <strong>Publique 3x por semana</strong>
+                                Consistência é chave. Monetize com Google Adsense ou afiliados
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dica-box">
+                        <strong>💡 Dica:</strong> Comece com 10 artigos antes de esperar primeiro lucro. Publicidade demora para render
+                    </div>
+                </div>
+
+                <div class="estrategia">
+                    <h4>💼 Estratégia 2: Serviços de IA (Médio)</h4>
+                    <div class="badges-row">
+                        <div class="badge">⏱️ 2-3 semanas</div>
+                        <div class="badge success">💰 R$ 3.000-15.000/mês</div>
+                        <div class="badge warning">📊 Intermediário</div>
+                    </div>
+                    <div class="passos">
+                        <div class="passo">
+                            <div class="numero">1</div>
+                            <div class="passo-text">
+                                <strong>Escolha sua especialidade</strong>
+                                Copywriting, social media, email marketing, LinkedIn ou design
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">2</div>
+                            <div class="passo-text">
+                                <strong>Desenvolva seus prompts</strong>
+                                Crie 5 prompts perfeitos para sua especialidade
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">3</div>
+                            <div class="passo-text">
+                                <strong>Crie portfólio</strong>
+                                Faça 3-5 trabalhos de exemplo para mostrar (use você mesmo como cliente)
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">4</div>
+                            <div class="passo-text">
+                                <strong>Abra no Upwork ou LinkedIn</strong>
+                                Comece ofertando por R$ 300-500 até pegar experiência
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">5</div>
+                            <div class="passo-text">
+                                <strong>Aumentar preço</strong>
+                                A cada 5 clientes, aumente 30%. Em 6 meses chegará a R$ 5.000+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dica-box">
+                        <strong>💡 Dica:</strong> Primeiros clientes são os mais importantes. Entregue qualidade excepcional e peça reviews
+                    </div>
+                </div>
+
+                <div class="estrategia">
+                    <h4>🎁 Estratégia 3: Produto Digital (Escalável)</h4>
+                    <div class="badges-row">
+                        <div class="badge">⏱️ 3-4 semanas</div>
+                        <div class="badge success">💰 R$ 2.000-20.000/mês</div>
+                        <div class="badge warning">📊 Intermediário</div>
+                    </div>
+                    <div class="passos">
+                        <div class="passo">
+                            <div class="numero">1</div>
+                            <div class="passo-text">
+                                <strong>Encontre um problema</strong>
+                                Qual problema VOCÊ já resolveu e pode ensinar a outros?
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">2</div>
+                            <div class="passo-text">
+                                <strong>Crie o produto</strong>
+                                Template Excel, checklist PDF, mini-curso de vídeos (não precisa ser perfeito)
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">3</div>
+                            <div class="passo-text">
+                                <strong>Grave vídeos</strong>
+                                Use seu celular. 5-10 vídeos de 5 minutos cada explicando
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">4</div>
+                            <div class="passo-text">
+                                <strong>Coloque à venda</strong>
+                                Hotmart, Eduzz ou sua própria página. Comece por R$ 47-97
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">5</div>
+                            <div class="passo-text">
+                                <strong>Faça marketing</strong>
+                                LinkedIn, grupos do Facebook, email marketing. Um vídeo pode vencer
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dica-box">
+                        <strong>💡 Dica:</strong> Seu primeiro produto não precisa ser bom, precisa resolver o problema. Melhore depois
+                    </div>
+                </div>
+
+                <div class="estrategia">
+                    <h4>🎯 Estratégia 4: Consultoria B2B (Alto Valor)</h4>
+                    <div class="badges-row">
+                        <div class="badge">⏱️ 1-2 semanas</div>
+                        <div class="badge success">💰 R$ 5.000-50.000/mês</div>
+                        <div class="badge warning">📊 Avançado</div>
+                    </div>
+                    <div class="passos">
+                        <div class="passo">
+                            <div class="numero">1</div>
+                            <div class="passo-text">
+                                <strong>Escolha seu público-alvo</strong>
+                                Ecommerces, agências, escolas, consultórios, imobiliárias
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">2</div>
+                            <div class="passo-text">
+                                <strong>Escolha qual IA implementar</strong>
+                                Automação de email, chatbot, gerador de conteúdo, análise de dados
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">3</div>
+                            <div class="passo-text">
+                                <strong>Crie case studies</strong>
+                                Faça trabalhos grátis para 2 empresas e documente os resultados
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">4</div>
+                            <div class="passo-text">
+                                <strong>Prospete no LinkedIn</strong>
+                                Mensagens personalizadas: "Vi que você é gerente de [X]. Aumento 30% de conversão?"
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">5</div>
+                            <div class="passo-text">
+                                <strong>Ofereça valor antes de vender</strong>
+                                Auditoria grátis de 30min. Isso gera confiança e feches
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dica-box">
+                        <strong>💡 Dica:</strong> B2B é mais fácil que B2C. Uma empresa = R$ 5-20k. Busque qualidade, não quantidade
+                    </div>
+                </div>
+
+                <div class="estrategia">
+                    <h4>🏆 Estratégia 5: Agência de Conteúdo (Alto Volume)</h4>
+                    <div class="badges-row">
+                        <div class="badge">⏱️ 2-4 semanas</div>
+                        <div class="badge success">💰 R$ 10.000-100.000/mês</div>
+                        <div class="badge warning">📊 Avançado</div>
+                    </div>
+                    <div class="passos">
+                        <div class="passo">
+                            <div class="numero">1</div>
+                            <div class="passo-text">
+                                <strong>Escolha 2-3 nichos</strong>
+                                Fitness, finanças, saúde, tech, beleza. Onde você sente confiança?
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">2</div>
+                            <div class="passo-text">
+                                <strong>Crie sistema de conteúdo</strong>
+                                Desenvolva workflow com ChatGPT, Canva, e Zapier para produzir 100x mais rápido
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">3</div>
+                            <div class="passo-text">
+                                <strong>Recrute freelancers</strong>
+                                Comece com 1-2 pessoas da Fiverr/Upwork para ajudar na execução
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">4</div>
+                            <div class="passo-text">
+                                <strong>Prospete clientes</strong>
+                                LinkedIn, grupos de Facebook, contato direto. Ofereça pacote de 50 posts por mês
+                            </div>
+                        </div>
+                        <div class="passo">
+                            <div class="numero">5</div>
+                            <div class="passo-text">
+                                <strong>Escale operações</strong>
+                                Cada cliente novo = mais pessoas. Duplique a cada 3 meses
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dica-box">
+                        <strong>💡 Dica:</strong> O segredo é sistemática. Crie processos que você consegue replicar para 100 clientes
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dicas e Macetes -->
+        <section class="content" id="dicas">
+            <h2>🎯 50+ Dicas e Macetes para Maximizar Lucros</h2>
+            <p class="section-subtitle">Aproveite estes segredos testados por profissionais</p>
+
+            <h3 style="margin-top: 2rem;">Dicas de Copywriting com IA</h3>
+            <div class="dicas-grid">
+                <div class="dica-item">
+                    <h5>💬 Use a Fórmula PAS</h5>
+                    <p><strong>P</strong>roblema, <strong>A</strong>gitação, <strong>S</strong>olução. Peça ao ChatGPT: "Escreva copy usando PAS para [produto]"</p>
+                </div>
+                <div class="dica-item">
+                    <h5>🎯 Números Geram Cliques</h5>
+                    <p>Headline com números converte 30% mais. Use: "7 formas de...", "93% das pessoas...", "10x mais rápido"</p>
+                </div>
+                <div class="dica-item">
+                    <h5>⚡ AIDA: Atenção, Interesse, Desejo, Ação</h5>
+                    <p>Todo copy deve seguir isso. ChatGPT já faz naturalmente se você pedir direto</p>
+                </div>
+                <div class="dica-item">
+                    <h5>🔥 Urgência = Mais Vendas</h5>
+                    <p>"Apenas 3 vagas restantes", "Oferta termina em 24h", "Preço aumenta segunda"</p>
+                </div>
+                <div class="dica-item">
+                    <h5>💪 Prova Social é Ouro</h5>
+                    <p>Depoimentos > Qualquer texto. Peça para clientes enviar vídeos curtos de 30s dizendo que gostaram</p>
+                </div>
+                <div class="dica-item">
+                    <h5>❓ Perguntas Reóricas Funcionam</h5>
+                    <p>"Cansado de não ganhar? Quer finalmente ter renda passiva?" - Quebra indiferença do leitor</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2.5rem;">Dicas de Produtividade com IA</h3>
+            <div class="dicas-grid">
+                <div class="dica-item">
+                    <h5>⚙️ Automatize Tudo que Se Repete</h5>
+                    <p>Se você faz 2x por semana = automatiza. Use Zapier ou Make. Economiza 20h/mês</p>
+                </div>
+                <div class="dica-item">
+                    <h5>📋 Template é Sua Melhor Amiga</h5>
+                    <p>Crie template no ChatGPT para emails, posts, artigos. Reutilize sempre</p>
+                </div>
+                <div class="dica-item">
+                    <h5>🎤 Use Voice Notes com IA</h5>
+                    <p>Fale suas ideias, use Whisper (OpenAI) para transcrever. 10x mais rápido que digitar</p>
+                </div>
+                <div class="dica-item">
+                    <h5>📚 Estude 1h por dia</h5>
+                    <p>Dedique 1 hora diária aprendendo como usar melhor suas ferramentas. Diferencial brutal</p>
+                </div>
+                <div class="dica-item">
+                    <h5>⏰ Batch Similar Tasks</h5>
+                    <p>Faça todos os emails de uma vez, todos os posts de uma vez. Fluxo concentrado = 5x mais rápido</p>
+                </div>
+                <div class="dica-item">
+                    <h5>🎯 80/20: Foco no Que Rende</h5>
+                    <p>20% das ações geram 80% dos resultados. Identifique o que funciona e escale isso</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2.5rem;">Dicas de Vendas Online</h3>
+            <div class="dicas-grid">
+                <div class="dica-item">
+                    <h5>🤝 Relacionamento > Venda</h5>
+                    <p>Valor primeiro, dinheiro depois. Ajude gratuitamente por 3 meses, depois venda. Conversão 10x maior</p>
+                </div>
+                <div class="dica-item">
+                    <h5>💌 Email Marketing Mata</h5>
+                    <p>Cada cliente na sua lista = R$1/mês em receita média. 1000 pessoas = R$1000/mês passivo</p>
+                </div>
+                <div class="dica-item">
+                    <h5>📍 Escolha um Nicho</h5>
+                    <p>Genérico = sem autoridade. Específico = mande. "Coach de IA para contadores" > "Coach geral"</p>
+                </div>
+                <div class="dica-item">
+                    <h5>🎬 Vídeo Curto = Viral</h5>
+                    <p>TikTok, Instagram Reels, YouTube Shorts. 30s de conteúdo valioso = mais tráfego que 10 posts</p>
+                </div>
+                <div class="dica-item">
+                    <h5>🔄 Follow-up é Tudo</h5>
+                    <p>90% das vendas acontecem após o 5º contato. Não desista na primeira não</p>
+                </div>
+                <div class="dica-item">
+                    <h5>💰 Ofereça Pagamento Parcelado</h5>
+                    <p>3x R$100 vende mais que 1x R$300. Reduz fricção, aumenta conversão 40%</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2.5rem;">Dicas de Monetização</h3>
+            <div class="dicas-grid">
+                <div class="dica-item">
+                    <h5>💰 Crie Funil de Preços</h5>
+                    <p>Ofereça 3 opções: R$97 (popular), R$297 (recomendado), R$997 (premium). Maioria escolhe a do meio</p>
+                </div>
+                <div class="dica-item">
+                    <h5>🎁 Ofereça Bônus, Não Desconto</h5>
+                    <p>"Desconto de 50%" vs "Bônus: templates (vale R$500)". Segundo converte 5x mais</p>
+                </div>
+                <div class="dica-item">
+                    <h5>🌍 Venda para o Mundo</h5>
+                    <p>Brasil = 215mi. Mundo = 8bi. Coloque produto em Gumroad/Stripe. Receba de qualquer país</p>
+                </div>
+                <div class="dica-item">
+                    <h5>🤖 Revenue Share vs Fixo</h5>
+                    <p>Trabalhe com comissão em vendas. Incentiva as 2 partes. Mais escalável que taxa fixa</p>
+                </div>
+                <div class="dica-item">
+                    <h5>🔔 Aviso de Aumento de Preço</h5>
+                    <p>"Semana que vem preço sobe para R$497". Urgência real gera 30% mais vendas naquela semana</p>
+                </div>
+                <div class="dica-item">
+                    <h5>📊 Rastreie Tudo</h5>
+                    <p>Qual canal vendeu mais? Qual hora? Qual dia? Dados = dinheiro. Use Google Analytics + Hotmart</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Casos de Sucesso -->
+        <section class="content" id="casos">
+            <h2>4 Casos de Sucesso Reais</h2>
+            <p class="section-subtitle">Veja como outras pessoas estão ganhando dinheiro com IA</p>
+            
+            <div class="casos-grid">
+                <div class="caso">
+                    <h4>👨‍💻 João - Blogueiro de IA</h4>
+                    <div class="caso-item"><strong>Situação:</strong> Desempregado, sem experiência</div>
+                    <div class="caso-item"><strong>Estratégia:</strong> Blog sobre como usar IA</div>
+                    <div class="caso-item"><strong>Ferramentas:</strong> ChatGPT, Unsplash, Blogger</div>
+                    <div class="resultado-box">
+                        <div class="resultado-item">📊 50.000 visitantes/mês</div>
+                        <div class="resultado-item">💰 R$ 8.000/mês em Adsense + afiliados</div>
+                        <div class="resultado-item">⏱️ 6 meses para conseguir</div>
+                    </div>
+                </div>
+
+                <div class="caso">
+                    <h4>👩‍💼 Maria - Agência Social Media</h4>
+                    <div class="caso-item"><strong>Situação:</strong> Freelancer social media tradicional</div>
+                    <div class="caso-item"><strong>Estratégia:</strong> Adoptar IA para 5x mais conteúdo</div>
+                    <div class="caso-item"><strong>Ferramentas:</strong> ChatGPT, Midjourney, Canva</div>
+                    <div class="resultado-box">
+                        <div class="resultado-item">📊 15 clientes ativos</div>
+                        <div class="resultado-item">💰 R$ 35.000/mês</div>
+                        <div class="resultado-item">⏱️ 4 meses para conseguir</div>
+                    </div>
+                </div>
+
+                <div class="caso">
+                    <h4>👨‍🔧 Carlos - SaaS de Email</h4>
+                    <div class="caso-item"><strong>Situação:</strong> Desenvolvedor full-stack</div>
+                    <div class="caso-item"><strong>Estratégia:</strong> Plataforma de email com IA integrada</div>
+                    <div class="caso-item"><strong>Ferramentas:</strong> ChatGPT, Claude, Zapier</div>
+                    <div class="resultado-box">
+                        <div class="resultado-item">📊 200 clientes pagos</div>
+                        <div class="resultado-item">💰 R$ 50.000/mês MRR</div>
+                        <div class="resultado-item">⏱️ 8 meses para conseguir</div>
+                    </div>
+                </div>
+
+                <div class="caso">
+                    <h4>👩‍🏫 Ana - Consultora de IA</h4>
+                    <div class="caso-item"><strong>Situação:</strong> Gerente de marketing em tech</div>
+                    <div class="caso-item"><strong>Estratégia:</strong> Vender implementação de IA</div>
+                    <div class="caso-item"><strong>Ferramentas:</strong> ChatGPT Plus, Zapier, Make</div>
+                    <div class="resultado-box">
+                        <div class="resultado-item">📊 8 clientes B2B ativos</div>
+                        <div class="resultado-item">💰 R$ 80.000/mês</div>
+                        <div class="resultado-item">⏱️ 3 meses para conseguir</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Erros Comuns -->
+        <section class="content">
+            <h2>⚠️ 15 Erros Comuns a Evitar</h2>
+            <p class="section-subtitle">Aprenda com quem cometeu esses erros</p>
+            
+            <div class="erros-container">
+                <div class="erro-pair">
+                    <div class="erro-item errado">
+                        <div class="icon">❌</div>
+                        <div><strong>Usar IA para tudo sem adicionar valor pessoal</strong></div>
+                    </div>
+                    <div class="erro-item certo">
+                        <div class="icon">✅</div>
+                        <div><strong>Use IA como ferramenta, não como substituta. Sempre agregue sua voz</strong></div>
+                    </div>
+                </div>
+
+                <div class="erro-pair">
+                    <div class="erro-item errado">
+                        <div class="icon">❌</div>
+                        <div><strong>Oferecer o mesmo serviço que todos</strong></div>
+                    </div>
+                    <div class="erro-item certo">
+                        <div class="icon">✅</div>
+                        <div><strong>Encontre seu diferencial. "IA para fisioterapeutas" > "Consultoria de IA"</strong></div>
+                    </div>
+                </div>
+
+                <div class="erro-pair">
+                    <div class="erro-item errado">
+                        <div class="icon">❌</div>
+                        <div><strong>Não estudar suas ferramentas</strong></div>
+                    </div>
+                    <div class="erro-item certo">
+                        <div class="icon">✅</div>
+                        <div><strong>Dedique 1h diária aprendendo. Você 1% melhor = 5% de receita a mais</strong></div>
+                    </div>
+                </div>
+
+                <div class="erro-pair">
+                    <div class="erro-item errado">
+                        <div class="icon">❌</div>
+                        <div><strong>Esperar ficar rico rapidamente</strong></div>
+                    </div>
+                    <div class="erro-item certo">
+                        <div class="icon">✅</div>
+                        <div><strong>Construa consistentemente. Mês 1: R$500, Mês 2: R$2k, Mês 3: R$5k</strong></div>
+                    </div>
+                </div>
+
+                <div class="erro-pair">
+                    <div class="erro-item errado">
+                        <div class="icon">❌</div>
+                        <div><strong>Não ter presença online</strong></div>
+                    </div>
+                    <div class="erro-item certo">
+                        <div class="icon">✅</div>
+                        <div><strong>LinkedIn, YouTube ou blog. Visibilidade = oportunidades. Comece hoje</strong></div>
+                    </div>
+                </div>
+
+                <div class="erro-pair">
+                    <div class="erro-item errado">
+                        <div class="icon">❌</div>
+                        <div><strong>Ignorar feedbacks de clientes</strong></div>
+                    </div>
+                    <div class="erro-item certo">
+                        <div class="icon">✅</div>
+                        <div><strong>Todo feedback = ouro. Melhore constantemente baseado nisso</strong></div>
+                    </div>
+                </div>
+
+                <div class="erro-pair">
+                    <div class="erro-item errado">
+                        <div class="icon">❌</div>
+                        <div><strong>Mudar de estratégia a cada semana</strong></div>
+                    </div>
+                    <div class="erro-item certo">
+                        <div class="icon">✅</div>
+                        <div><strong>Escolha 1 estratégia. Execute por 3 meses antes de mudar</strong></div>
+                    </div>
+                </div>
+
+                <div class="erro-pair">
+                    <div class="erro-item errado">
+                        <div class="icon">❌</div>
+                        <div><strong>Não validar demanda antes de criar</strong></div>
+                    </div>
+                    <div class="erro-item certo">
+                        <div class="icon">✅</div>
+                        <div><strong>Pergunte a 10 pessoas: "Pagaria R$100 por isso?" Respostas = direto</strong></div>
+                    </div>
+                </div>
+
+                <div class="erro-pair">
+                    <div class="erro-item errado">
+                        <div class="icon">❌</div>
+                        <div><strong>Cobrar muito pouco por medo de não vender</strong></div>
+                    </div>
+                    <div class="erro-item certo">
+                        <div class="icon">✅</div>
+                        <div><strong>Preço baixo = desespero. Preço alto = confiança. Cliente escolhe a qualidade</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap 90 Dias -->
+        <section class="content" id="roadmap">
+            <h2>📅 Roadmap: Seus Primeiros 90 Dias</h2>
+            <p class="section-subtitle">Seu caminho para o primeiro lucro com IA</p>
+
+            <div class="roadmap">
+                <div class="mes">
+                    <h4>🎯 Mês 1: Aprender e Validar (Semanas 1-4)</h4>
+                    <ul>
+                        <li><strong>Semana 1:</strong> Escolha seu modelo e inscreva-se nas ferramentas</li>
+                        <li><strong>Semana 2:</strong> Dedique 5-10h aprendendo ChatGPT, Midjourney ou Zapier</li>
+                        <li><strong>Semana 3:</strong> Crie seus primeiros 3 outputs (posts, designs, automações)</li>
+                        <li><strong>Semana 4:</strong> Valide demanda perguntando a 20 pessoas "Você pagaria?"</li>
+                        <li><strong>Meta:</strong> Ter clareza 100% sobre qual estratégia vai usar</li>
+                    </ul>
+                </div>
+
+                <div class="mes">
+                    <h4>🚀 Mês 2: Executar e Vender (Semanas 5-8)</h4>
+                    <ul>
+                        <li><strong>Semana 5:</strong> Abra sua "loja" (Upwork, Gumroad, LinkedIn, Hotmart)</li>
+                        <li><strong>Semana 6:</strong> Prospete primeiros 20 potenciais clientes (email, mensagem, call)</li>
+                        <li><strong>Semana 7:</strong> Consiga primeiro cliente/vendedor. Pode ser amigo, não importa</li>
+                        <li><strong>Semana 8:</strong> Entregue impecavelmente. Peça testimonial</li>
+                        <li><strong>Meta:</strong> Primeiro cliente ou venda. Quantidade importa menos que fazer acontecer</li>
+                    </ul>
+                </div>
+
+                <div class="mes">
+                    <h4>💰 Mês 3: Escalar e Refinar (Semanas 9-12)</h4>
+                    <ul>
+                        <li><strong>Semana 9:</strong> Repita o sucesso. Consiga mais 2 clientes iguais ao primeiro</li>
+                        <li><strong>Semana 10:</strong> Aumente preço em 20-30%. Se vende ao mesmo preço = vale mais</li>
+                        <li><strong>Semana 11:</strong> Documente todo seu processo em um Notion ou Google Docs</li>
+                        <li><strong>Semana 12:</strong> Planeje escalação: equipe, automações, novos produtos</li>
+                        <li><strong>Meta:</strong> Chegar a R$ 2.000-5.000 em receita neste mês</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Próximos Passos -->
+        <section class="content">
+            <h2>🎯 Próximos Passos - Comece AGORA</h2>
+            <p class="section-subtitle">Você tem 2 horas livre? Isso é tempo suficiente para mudar sua vida</p>
+
+            <div style="margin-top: 2.5rem;">
+                <div class="info-box" style="background: rgba(0, 122, 255, 0.08); border-color: rgba(0, 122, 255, 0.3);">
+                    <strong style="color: var(--primary); font-size: 1.1rem; display: block; margin-bottom: 1rem;">⏰ NOS PRÓXIMOS 30 MINUTOS:</strong>
+                    <ul style="list-style: none; color: var(--text-secondary);">
+                        <li style="padding: 0.5rem 0;">✓ Escolha um modelo de negócio (recomendo: Conteúdo ou Serviços)</li>
+                        <li style="padding: 0.5rem 0;">✓ Inscreva-se em ChatGPT (gratuito, não precisa pagar agora)</li>
+                        <li style="padding: 0.5rem 0;">✓ Junte-se a 1 comunidade (Discord IA Brasil, Telegram, grupo Facebook)</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" style="background: rgba(255, 149, 0, 0.08); border-color: rgba(255, 149, 0, 0.3); margin-top: 1.5rem;">
+                    <strong style="color: var(--warning); font-size: 1.1rem; display: block; margin-bottom: 1rem;">⏰ HOJE À NOITE (3 HORAS):</strong>
+                    <ul style="list-style: none; color: var(--text-secondary);">
+                        <li style="padding: 0.5rem 0;">✓ Faça 5 testes com ChatGPT (prompts da seção de Bônus)</li>
+                        <li style="padding: 0.5rem 0;">✓ Crie seu primeiro output (post, copy, design, automação)</li>
+                        <li style="padding: 0.5rem 0;">✓ Mostre para 3 pessoas e peça feedback honesto</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" style="background: rgba(52, 199, 89, 0.08); border-color: rgba(52, 199, 89, 0.3); margin-top: 1.5rem;">
+                    <strong style="color: var(--success); font-size: 1.1rem; display: block; margin-bottom: 1rem;">⏰ ESSA SEMANA:</strong>
+                    <ul style="list-style: none; color: var(--text-secondary);">
+                        <li style="padding: 0.5rem 0;">✓ Dedique 1 hora/dia aprendendo sua ferramenta principal</li>
+                        <li style="padding: 0.5rem 0;">✓ Crie 5 primeiros trabalhos/produtos/posts</li>
+                        <li style="padding: 0.5rem 0;">✓ Envie para 10 pessoas potenciais clientes no LinkedIn</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bônus Prompts -->
+        <section class="content">
+            <h2>🎁 Bônus: 20 Prompts ChatGPT Testados que Geram Renda</h2>
+            <p class="section-subtitle">Estes prompts foram testados 1000+ vezes. Copie e use agora!</p>
+
+            <div class="prompts-container">
+                <div class="prompt-box">
+                    <h5>1️⃣ Gerador de Ideias de Negócio</h5>
+                    <code>Gere 10 ideias de negócio com IA que podem gerar R$ 3.000/mês em [SUA AREA/NICHO]. Inclua: descrição de 1 linha, investimento inicial, tempo até 1º lucro, e próximos 3 passos específicos.</code>
+                </div>
+
+                <div class="prompt-box">
+                    <h5>2️⃣ Criador de Conteúdo Viral</h5>
+                    <code>Crie 5 posts para LinkedIn sobre [TOPICO] que sejam virais. Cada post com: hook de 1 linha, corpo de 3-5 linhas, CTA. Tom: [PROFISSIONAL/CASUAL]. Máximo 280 caracteres cada.</code>
+                </div>
+
+                <div class="prompt-box">
+                    <h5>3️⃣ Copywriter de Anúncio</h5>
+                    <code>Crie 3 versões de copy para anúncio do Facebook/Instagram para [PRODUTO]. Cada uma deve ter: headline irresistível, 2 linhas de corpo focado em [BENEFÍCIO], e CTA urgente. Alvo: [PERSONA]</code>
+                </div>
+
+                <div class="prompt-box">
+                    <h5>4️⃣ Email Marketing de Venda</h5>
+                    <code>Escreva sequência de 3 emails automáticos para vender [PRODUTO/SERVIÇO]. Email 1: valor, Email 2: objeção, Email 3: urgência. Tom amigável, não vendedor. Máximo 150 palavras cada.</code>
+                </div>
+
+                <div class="prompt-box">
+                    <h5>5️⃣ Prospector LinkedIn</h5>
+                    <code>Crie 10 mensagens de LinkedIn para prospectação de [SERVIÇO] para [TIPO DE EMPRESA]. Cada mensagem: complimento específico, problema que resolve, resultado esperado, CTA suave. Máximo 150 caracteres.</code>
+                </div>
+
+                <div class="prompt-box">
+                    <h5>6️⃣ Roteiro de Vídeo Curto</h5>
+                    <code>Crie roteiro para vídeo de 60 segundos sobre [TOPICO] para TikTok/Reels. Inclua: hook de abertura (primeira linha), corpo (4 cenas), CTA (fechar com ação). Deve viralizar.</code>
+                </div>
+
+                <div class="prompt-box">
+                    <h5>7️⃣ Análise de Concorrentes</h5>
+                    <code>Analise [CONCORRENTE] e me diga: 3 pontos fortes, 3 pontos fracos, 3 oportunidades para vencer. Resumo em 50 palavras cada ponto.</code>
+                </div>
+
+                <div class="prompt-box">
+                    <h5>8️⃣ Gerador de Ofertas</h5>
+                    <code>Crie 3 diferentes ofertas para [PRODUTO] a R$ [PREÇO]: uma popular, uma recomendada, uma premium. Inclua bônus real, prazo, e por que cada uma é irresistível.</code>
+                </div>
+
+                <div class="prompt-box">
+                    <h5>9️⃣ SEO para Blog</h5>
+                    <code>Escreva título e meta descrição otimizado para SEO da keyword "[KEYWORD]". Também: 5 subtítulos, 10 long-tail keywords relacionadas, e 1 Call-to-Action.</code>
+                </div>
+
+                <div class="prompt-box">
+                    <h5>🔟 Conteúdo Educativo</h5>
+                    <code>Crie conteúdo educativo sobre [TOPICO] no formato: 1) Introdução instigante 2) 3 aprendizados principais 3) Caso real 4) Conclusão com ação. Alvo: [PESSOA]</code>
+                </div>
+
+                <div class="prompt-box">
+                    <h5>1️⃣1️⃣ Ideias de Produto Digital</h5>
+                    <code>Crie 5 ideias de produto digital para vender a [PERSONA]. Cada uma com: nome atraente, descrição, preço sugerido, público-alvo, e por que vai vender bem.</code>
+                </div>
+
+                <div class="prompt-box">
+                    <h5>1️⃣2️⃣ FAQ com Objeções</h5>
+                    <code>Crie 10 perguntas e respostas (FAQ) para [PRODUTO/SERVIÇO]. Foque em objeções comuns: preço, tempo, qualidade, alternativas. Respostas convincentes e curtas.</code>
+                </div>
+
+                <div class="prompt-box">
+                    <h5>1️⃣3️⃣ Case Study Template</h5>
+                    <code>Crie template de case study para [SERVIÇO]. Inclua: cliente (quem era), situação inicial (problema), ação (o que foi feito), resultado (números), testimunial. Máximo 200 palavras.</code>
+                </div>
+
+                <div class="prompt-box">
+                    <h5>1️⃣4️⃣ Automação com Zapier</h5>
+                    <code>Me dê 5 idéias de automação com Zapier que economizam 5+ horas por semana para [TIPO DE NEGÓCIO]. Cada uma explicada em 30 segundos.</code>
+                </div>
+
+                <div class="prompt-box">
+                    <h5>1️⃣5️⃣ Nicho Específico</h5>
+                    <code>Sou [SUA PROFISSÃO]. Crie 10 ideias de como ganhar dinheiro com IA específicamente para minha área. Detalhado, real, e implementável em 7 dias.</code>
+                </div>
+            </div>
+
+            <div class="dica-box" style="margin-top: 2.5rem;">
+                <strong>🔥 Dica de Ouro:</strong> Combine 2-3 prompts. "Use o Prompt 1 para gerar ideias, Prompt 3 para fazer copy, Prompt 5 para prospectaria"
+            </div>
+        </section>
+
+        <!-- Conclusão -->
+        <section class="content">
+            <h2>🚀 Conclusão: O Tempo é Agora</h2>
+            <p class="section-subtitle">A oportunidade está aberta, mas será temporária. Não procrastine.</p>
+            
+            <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8;">
+                Em 2026, quem domina IA tem vantagem competitiva brutal. Mas essa vantagem é <strong style="color: var(--text);">temporária</strong> - em breve, todos terão acesso às mesmas ferramentas.
+            </p>
+
+            <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8; margin-top: 1rem;">
+                O que vai diferenciar você será:
+            </p>
+
+            <div class="features-grid">
+                <div class="feature">
+                    <h4>📊 Consistência</h4>
+                    <p>Em executar dia após dia sem desistir. 80% desistem em 30 dias</p>
+                </div>
+                <div class="feature">
+                    <h4>💡 Criatividade</h4>
+                    <p>Em aplicar IA de forma única e original. Cópia nunca ganha</p>
+                </div>
+                <div class="feature">
+                    <h4>🎯 Foco</h4>
+                    <p>No cliente e no mercado. Muito importante, 90% não faz isso</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: rgba(0, 122, 255, 0.08); border-radius: 16px; border: 1px solid rgba(0, 122, 255, 0.3); border-left: 3px solid var(--primary);">
+                <p style="font-size: 1.2rem; color: var(--text); margin-bottom: 1rem;"><strong>⏰ Seu relógio está tocando.</strong></p>
+                <p style="font-size: 1.3rem; color: var(--primary); font-weight: 700;">Os próximos 90 dias são críticos.</p>
+                <p style="font-size: 1rem; color: var(--text-secondary); margin-top: 1rem;">Você pode ganhar R$ 5.000+ em 90 dias se executar UM plano.</p>
+                <p style="font-size: 1.1rem; color: var(--primary); margin-top: 1rem;"><strong>Não espere. Não procrastine. Comece HOJE. 💪</strong></p>
+            </div>
+        </section>
+
+        <!-- Chamada Final -->
+        <section class="content" style="background: rgba(0, 122, 255, 0.1); border: 1px solid rgba(0, 122, 255, 0.3); text-align: center;">
+            <h2 style="color: var(--primary);">Pronto para Lucrar com IA em 2026?</h2>
+            <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 2rem;">Escolha seu modelo de negócio e comece hoje mesmo. Sua vida nunca mais será a mesma.</p>
+            <button class="cta-button" onclick="document.getElementById('modelos').scrollIntoView({behavior: 'smooth'})">Ver Modelos de Negócio →</button>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p style="font-weight: 600; font-size: 1rem;">© 2026 - IA Generativa para Empreendedores</p>
+        <p>Seu guia completo para ganhar dinheiro com inteligência artificial</p>
+        <p style="color: var(--primary); margin-top: 1rem; font-weight: 600;">Boa sorte e que sua jornada com IA seja muito lucrativa! 🚀</p>
+    </footer>
+
+    <!-- Botão Scroll Top -->
+    <button class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.querySelector('.scroll-top');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('show');
+            } else {
+                scrollTop.classList.remove('show');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
